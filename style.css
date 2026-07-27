@@ -16,6 +16,7 @@
   --ff-serif:  'Cormorant Garamond', Georgia, serif;
   --ff-sans:   'Inter', system-ui, sans-serif;
 
+  --header-h: 78px;   /* .header = 18px padding * 2 + 41px logo box + 1px border */
   --max-w: 1180px;
   --radius: 12px;
   --shadow: 0 4px 24px rgba(0,0,0,0.08);
@@ -115,13 +116,18 @@ p:last-child { margin-bottom: 0; }
   justify-content: space-between;
 }
 .logo {
-  font-family: var(--ff-serif);
-  font-size: 1.5rem;
-  font-weight: 500;
-  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  /* 기존 텍스트 로고와 동일한 라인박스 높이 유지 — 헤더 높이/스티키 오프셋 고정 */
+  min-height: 41px;
+  flex-shrink: 0;
 }
-.logo__hg { color: var(--clr-accent); }
-.logo__sol { color: var(--clr-dark); }
+.logo img {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
 .nav { display: flex; gap: 36px; margin-left: auto; }
 .nav a {
   font-size: 13px;
@@ -139,7 +145,7 @@ p:last-child { margin-bottom: 0; }
     display: flex !important;
     flex-direction: column;
     position: absolute;
-    top: 64px;
+    top: var(--header-h);
     right: 24px;
     background: var(--clr-white);
     padding: 20px 28px;
@@ -222,6 +228,99 @@ p:last-child { margin-bottom: 0; }
   line-height: 1.7;
 }
 .hero__cta { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ===========================
+   BUSINESS DIVISIONS
+   =========================== */
+.divisions { background: var(--clr-bg); }
+.divisions .section__sub { max-width: 660px; }
+
+.div-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.div-card {
+  display: block;
+  background: var(--clr-white);
+  border: 1px solid var(--clr-border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.div-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(0,0,0,0.10);
+}
+.div-card--beauty:hover { border-color: var(--clr-accent); }
+.div-card--pkg:hover    { border-color: #0f2c5e; }
+
+.div-card__img {
+  height: 240px;
+  overflow: hidden;
+}
+.div-card__img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.div-card:hover .div-card__img img { transform: scale(1.05); }
+
+.div-card__body { padding: 34px 34px 36px; }
+
+.div-card__tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+}
+.div-card--beauty .div-card__tag { color: var(--clr-accent); background: #e8f0eb; }
+.div-card--pkg    .div-card__tag { color: #0f2c5e;           background: #e6edf8; }
+
+.div-card__body h3 {
+  font-size: 1.75rem;
+  margin-bottom: 12px;
+  color: var(--clr-dark);
+}
+.div-card__body p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.div-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.div-card__tags li {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: var(--clr-gray);
+  background: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: 50px;
+  padding: 5px 12px;
+}
+
+.div-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.div-card--beauty .div-card__go { color: var(--clr-accent); }
+.div-card--pkg    .div-card__go { color: #0f2c5e; }
+.div-card__go span[aria-hidden] { transition: transform 0.25s ease; }
+.div-card:hover .div-card__go span[aria-hidden] { transform: translateX(5px); }
 
 /* ===========================
    ABOUT
@@ -560,8 +659,8 @@ p:last-child { margin-bottom: 0; }
   flex-wrap: wrap;
   gap: 24px;
 }
-.footer .logo__hg { color: var(--clr-accent); }
-.footer .logo__sol { color: var(--clr-white); }
+.footer .logo { min-height: 0; }
+.footer .logo img { height: 30px; }
 .footer__brand p {
   font-size: 12px;
   color: rgba(255,255,255,0.45);
@@ -594,6 +693,9 @@ p:last-child { margin-bottom: 0; }
   .hero__bg img { height: 100%; transform: none !important; }
 
   .section { padding: 72px 0; }
+  .div-grid { grid-template-columns: 1fr; gap: 24px; }
+  .div-card__img { height: 200px; }
+  .div-card__body { padding: 28px 24px 30px; }
   .nav { display: none; }
   .nav-toggle { display: block; }
   .about__grid { grid-template-columns: 1fr; gap: 40px; }
@@ -711,7 +813,10 @@ html[data-lang="ko"] h4 { font-family: var(--ff-sans); font-weight: 600; line-he
 
 /* Japanese font tuning */
 html[data-lang="ja"] body {
-  word-break: keep-all;
+  /* 일본어는 띄어쓰기가 없어 keep-all이면 문장 전체가 한 단어로 묶여 줄바꿈되지 않음 */
+  word-break: normal;
+  line-break: strict;
+  overflow-wrap: anywhere;
   font-family: 'Inter', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', system-ui, sans-serif;
 }
 html[data-lang="ja"] h2,

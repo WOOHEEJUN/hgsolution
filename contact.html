@@ -19,7 +19,8 @@
   <meta name="twitter:title" content="Contact | HG Solution HGSolution K-Beauty Wholesale" />
   <meta name="twitter:description" content="Contact HG Solution for K-Beauty wholesale pricing, samples, export, and distribution partnerships." />
   <link rel="canonical" href="https://hgsolution-global.com/contact.html" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,10 +54,11 @@
   <header class="header">
     <div class="container header__inner">
       <a href="index.html" class="logo">
-        <span class="logo__hg">HG</span><span class="logo__sol">Solution</span>
+        <img src="image/logo-hg.png" alt="HG Solution" width="620" height="153" />
       </a>
       <nav class="nav">
         <a href="./#about"><span class="t-en">About</span><span class="t-ko">소개</span><span class="t-ja">会社情報</span></a>
+        <a href="packaging.html"><span class="t-en">Packaging</span><span class="t-ko">패키징</span><span class="t-ja">パッケージング</span></a>
         <a href="./#brands"><span class="t-en">Brands</span><span class="t-ko">브랜드</span><span class="t-ja">ブランド</span></a>
         <a href="products.html"><span class="t-en">Products</span><span class="t-ko">제품</span><span class="t-ja">製品</span></a>
         <a href="contact.html" class="is-active"><span class="t-en">Contact</span><span class="t-ko">문의</span><span class="t-ja">お問い合わせ</span></a>
@@ -158,6 +160,24 @@
           </div>
 
           <div class="cp-field">
+            <label><span class="t-en">Inquiry Type</span><span class="t-ko">문의 분야</span><span class="t-ja">お問い合わせ分野</span> <span>*</span></label>
+            <div class="cp-seg" id="divSeg">
+              <label class="cp-seg__opt">
+                <input type="radio" name="division" value="K-Beauty Export" checked />
+                <span><span class="t-en">K-Beauty Export</span><span class="t-ko">K-뷰티 수출</span><span class="t-ja">韓国コスメ輸出</span></span>
+              </label>
+              <label class="cp-seg__opt">
+                <input type="radio" name="division" value="Packaging" />
+                <span><span class="t-en">Packaging</span><span class="t-ko">패키징</span><span class="t-ja">パッケージング</span></span>
+              </label>
+              <label class="cp-seg__opt">
+                <input type="radio" name="division" value="Other" />
+                <span><span class="t-en">Other</span><span class="t-ko">기타</span><span class="t-ja">その他</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="cp-field">
             <label for="country"><span class="t-en">Country</span><span class="t-ko">국가</span><span class="t-ja">国</span> <span>*</span></label>
             <div class="cp-select-wrap">
               <select id="country" name="country" required data-ph-en="Select your country..." data-ph-ko="국가를 선택하세요..." data-ph-ja="国を選択してください...">
@@ -229,11 +249,12 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <span class="logo"><span class="logo__hg">HG</span><span class="logo__sol">Solution</span></span>
+        <span class="logo"><img src="image/logo-hg-white.png" alt="HG Solution" width="620" height="141" /></span>
         <p><span class="t-en">K-Beauty Export &amp; Distribution</span><span class="t-ko">K-뷰티 수출 · 유통</span><span class="t-ja">韓国コスメ 輸出・流通</span><br />에이치지솔루션 | Business Reg. 666-39-01391</p>
       </div>
       <div class="footer__links">
         <a href="./#about"><span class="t-en">About</span><span class="t-ko">소개</span><span class="t-ja">会社情報</span></a>
+        <a href="packaging.html"><span class="t-en">Packaging</span><span class="t-ko">패키징</span><span class="t-ja">パッケージング</span></a>
         <a href="./#brands"><span class="t-en">Brands</span><span class="t-ko">브랜드</span><span class="t-ja">ブランド</span></a>
         <a href="products.html"><span class="t-en">Products</span><span class="t-ko">제품</span><span class="t-ja">製品</span></a>
         <a href="contact.html"><span class="t-en">Contact</span><span class="t-ko">문의</span><span class="t-ja">お問い合わせ</span></a>
@@ -245,6 +266,17 @@
   </footer>
 
   <script src="main.js"></script>
+  <script>
+    // Preselect inquiry type from ?div= (e.g. packaging.html → contact.html?div=packaging)
+    (function () {
+      var div = new URLSearchParams(location.search).get('div');
+      if (!div) return;
+      var target = { packaging: 'Packaging', beauty: 'K-Beauty Export', other: 'Other' }[div.toLowerCase()];
+      if (!target) return;
+      var radio = document.querySelector('input[name="division"][value="' + target + '"]');
+      if (radio) radio.checked = true;
+    })();
+  </script>
   <script>
     const I18N = {
       en: {

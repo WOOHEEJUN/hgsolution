@@ -19,7 +19,8 @@
   <meta name="twitter:title" content="HG Solution | HGSolution K-Beauty Export & Distribution" />
   <meta name="twitter:description" content="Official HG Solution website for K-Beauty export, Korean skincare wholesale, and global distribution partnerships." />
   <link rel="canonical" href="https://hgsolution-global.com/" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -28,7 +29,7 @@
     "name": "HG Solution",
     "alternateName": ["HGSolution", "hgsolution", "HG Solution Korea"],
     "url": "https://hgsolution-global.com/",
-    "logo": "https://hgsolution-global.com/favicon.svg",
+    "logo": "https://hgsolution-global.com/image/logo-hg.png",
     "email": "info@hgsolution-global.com",
     "foundingDate": "2025",
     "address": {
@@ -36,7 +37,33 @@
       "addressLocality": "Incheon",
       "addressCountry": "KR"
     },
-    "description": "HG Solution is a Korea-based K-Beauty export and distribution company supplying certified Korean skincare brands to global buyers, retailers, and distributors.",
+    "description": "HG Solution is a Korea-based company operating two divisions: K-Beauty export and distribution, supplying certified Korean skincare brands to global buyers, retailers, and distributors; and packaging solutions, manufacturing pharmaceutical, cosmetic, and health functional food packaging.",
+    "knowsAbout": [
+      "K-Beauty export",
+      "Korean skincare wholesale",
+      "Pharmaceutical packaging",
+      "Cosmetic packaging",
+      "Health functional food packaging"
+    ],
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "K-Beauty Export & Distribution",
+          "url": "https://hgsolution-global.com/products.html"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "@id": "https://hgsolution-global.com/packaging.html#service",
+          "name": "Packaging Solutions",
+          "url": "https://hgsolution-global.com/packaging.html"
+        }
+      }
+    ],
     "sameAs": []
   }
   </script>
@@ -63,10 +90,11 @@
   <header class="header" id="top">
     <div class="container header__inner">
       <a href="#top" class="logo">
-        <span class="logo__hg">HG</span><span class="logo__sol">Solution</span>
+        <img src="image/logo-hg.png" alt="HG Solution" width="620" height="153" />
       </a>
       <nav class="nav">
         <a href="#about"><span class="t-en">About</span><span class="t-ko">소개</span><span class="t-ja">会社情報</span></a>
+        <a href="packaging.html"><span class="t-en">Packaging</span><span class="t-ko">패키징</span><span class="t-ja">パッケージング</span></a>
         <a href="#brands"><span class="t-en">Brands</span><span class="t-ko">브랜드</span><span class="t-ja">ブランド</span></a>
         <a href="products.html"><span class="t-en">Products</span><span class="t-ko">제품</span><span class="t-ja">製品</span></a>
         <a href="contact.html"><span class="t-en">Contact</span><span class="t-ko">문의</span><span class="t-ja">お問い合わせ</span></a>
@@ -112,6 +140,57 @@
       <div class="hero__cta">
         <a href="products.html" class="btn btn--primary"><span class="t-en">Explore Products</span><span class="t-ko">제품 보기</span><span class="t-ja">製品を見る</span></a>
         <a href="#contact" class="btn btn--outline"><span class="t-en">Get in Touch</span><span class="t-ko">문의하기</span><span class="t-ja">お問い合わせ</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BUSINESS DIVISIONS ===== -->
+  <section class="divisions section" id="divisions">
+    <div class="container">
+      <p class="label label--center"><span class="t-en">Our Businesses</span><span class="t-ko">사업 영역</span><span class="t-ja">事業領域</span></p>
+      <h2 class="text-center"><span class="t-en">Two Divisions, One Standard</span><span class="t-ko">두 개의 사업부, 하나의 기준</span><span class="t-ja">二つの事業部、一つの基準</span></h2>
+      <p class="section__sub text-center t-en">HG Solution operates across the Korean beauty supply chain — exporting finished K-Beauty brands, and manufacturing the packaging that carries pharmaceutical, cosmetic, and health care products to market.</p>
+      <p class="section__sub text-center t-ko">HG Solution은 한국 뷰티 산업의 두 축에서 활동합니다. 완제품 K-뷰티 브랜드를 수출하고, 의약품·화장품·헬스케어 제품을 담는 패키징을 직접 제조합니다.</p>
+      <p class="section__sub text-center t-ja">HG Solutionは韓国ビューティー産業の二つの軸で事業を展開しています。完成品の韓国コスメブランドを輸出し、医薬品・化粧品・ヘルスケア製品を包むパッケージを自社で製造しています。</p>
+
+      <div class="div-grid">
+        <a href="products.html" class="div-card div-card--beauty">
+          <div class="div-card__img">
+            <img src="image/mood.png" alt="K-Beauty export and Korean skincare distribution" loading="lazy" />
+          </div>
+          <div class="div-card__body">
+            <span class="div-card__tag"><span class="t-en">Division 01</span><span class="t-ko">사업부 01</span><span class="t-ja">事業部 01</span></span>
+            <h3><span class="t-en">K-Beauty Export</span><span class="t-ko">K-뷰티 수출·유통</span><span class="t-ja">韓国コスメ 輸出・流通</span></h3>
+            <p class="t-en">Certified Korean skincare sourced directly from manufacturers and supplied to global retailers, distributors, and wholesale buyers.</p>
+            <p class="t-ko">한국 제조사에서 직접 소싱한 인증 스킨케어를 글로벌 리테일러·유통사·도매 바이어에게 공급합니다.</p>
+            <p class="t-ja">韓国メーカーから直接調達した認証済みスキンケアを、世界のリテーラー・ディストリビューター・卸売バイヤーへ供給します。</p>
+            <ul class="div-card__tags">
+              <li><span class="t-en">Sheet Masks</span><span class="t-ko">시트 마스크</span><span class="t-ja">シートマスク</span></li>
+              <li><span class="t-en">Toner Pads</span><span class="t-ko">토너 패드</span><span class="t-ja">トナーパッド</span></li>
+              <li><span class="t-en">Skincare</span><span class="t-ko">스킨케어</span><span class="t-ja">スキンケア</span></li>
+            </ul>
+            <span class="div-card__go"><span class="t-en">View Catalogue</span><span class="t-ko">제품 카탈로그</span><span class="t-ja">製品カタログ</span> <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+
+        <a href="packaging.html" class="div-card div-card--pkg">
+          <div class="div-card__img">
+            <img src="image/packaging/hero-packaging.jpg" alt="Pharmaceutical and cosmetic packaging manufacturing" loading="lazy" />
+          </div>
+          <div class="div-card__body">
+            <span class="div-card__tag"><span class="t-en">Division 02</span><span class="t-ko">사업부 02</span><span class="t-ja">事業部 02</span></span>
+            <h3><span class="t-en">Packaging Solutions</span><span class="t-ko">패키징 솔루션</span><span class="t-ja">パッケージング ソリューション</span></h3>
+            <p class="t-en">Structural design, printing, converting, and inspection for pharmaceutical, cosmetic, and health functional food packaging.</p>
+            <p class="t-ko">의약품·화장품·건강기능식품 패키징의 구조 설계, 인쇄, 후가공, 검수를 일관 공정으로 수행합니다.</p>
+            <p class="t-ja">医薬品・化粧品・健康機能食品パッケージの構造設計、印刷、後加工、検品を一貫工程で行います。</p>
+            <ul class="div-card__tags">
+              <li><span class="t-en">Product Box</span><span class="t-ko">제품 박스</span><span class="t-ja">製品ボックス</span></li>
+              <li><span class="t-en">Leaflet</span><span class="t-ko">설명서</span><span class="t-ja">説明書</span></li>
+              <li><span class="t-en">PET / Paper Tray</span><span class="t-ko">PET · 종이 트레이</span><span class="t-ja">PET・紙トレイ</span></li>
+            </ul>
+            <span class="div-card__go"><span class="t-en">Explore Packaging</span><span class="t-ko">패키징 사업 보기</span><span class="t-ja">パッケージング事業へ</span> <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -630,11 +709,12 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <span class="logo"><span class="logo__hg">HG</span><span class="logo__sol">Solution</span></span>
+        <span class="logo"><img src="image/logo-hg-white.png" alt="HG Solution" width="620" height="141" /></span>
         <p><span class="t-en">K-Beauty Export &amp; Distribution</span><span class="t-ko">K-뷰티 수출 · 유통</span><span class="t-ja">韓国コスメ 輸出・流通</span><br />에이치지솔루션 | Business Reg. 666-39-01391</p>
       </div>
       <div class="footer__links">
         <a href="#about"><span class="t-en">About</span><span class="t-ko">소개</span><span class="t-ja">会社情報</span></a>
+        <a href="packaging.html"><span class="t-en">Packaging</span><span class="t-ko">패키징</span><span class="t-ja">パッケージング</span></a>
         <a href="#brands"><span class="t-en">Brands</span><span class="t-ko">브랜드</span><span class="t-ja">ブランド</span></a>
         <a href="products.html"><span class="t-en">Products</span><span class="t-ko">제품</span><span class="t-ja">製品</span></a>
         <a href="contact.html"><span class="t-en">Contact</span><span class="t-ko">문의</span><span class="t-ja">お問い合わせ</span></a>

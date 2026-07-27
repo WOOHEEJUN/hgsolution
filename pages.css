@@ -75,7 +75,7 @@
   border-bottom: 1px solid #e5e0d8;
   padding: 0;
   position: sticky;
-  top: 65px;
+  top: var(--header-h);
   z-index: 50;
 }
 .filter-tabs {
@@ -303,16 +303,16 @@
 .contact-page {
   display: grid;
   grid-template-columns: 420px 1fr;
-  min-height: calc(100vh - 65px);
-  margin-top: 65px;
+  min-height: calc(100vh - var(--header-h));
+  margin-top: var(--header-h);
 }
 
 /* Left panel */
 .cp-left {
   background: #1e3328;
   position: sticky;
-  top: 65px;
-  height: calc(100vh - 65px);
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
   overflow-y: auto;
 }
 .cp-left__inner {
@@ -478,6 +478,45 @@
 .cp-field input::placeholder,
 .cp-field textarea::placeholder { color: #b0a89e; }
 
+/* Segmented radio (inquiry type) */
+.cp-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.cp-seg__opt {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.cp-seg__opt input {
+  position: absolute;
+  opacity: 0;
+  width: 0; height: 0;
+}
+.cp-seg__opt > span {
+  display: block;
+  padding: 13px 10px;
+  border: 1.5px solid #e5e0d8;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b6b6b;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.cp-seg__opt:hover > span { border-color: #c8d3cb; }
+.cp-seg__opt input:checked + span {
+  border-color: #2d5a3d;
+  background: #f2f7f4;
+  color: #2d5a3d;
+  font-weight: 600;
+}
+.cp-seg__opt input:focus-visible + span {
+  box-shadow: 0 0 0 3px rgba(45,90,61,0.18);
+}
+
 /* Select */
 .cp-select-wrap {
   position: relative;
@@ -560,7 +599,7 @@
   .contact-page {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
-    margin-top: 65px;
+    margin-top: var(--header-h);
   }
   .cp-left {
     position: static;
@@ -569,6 +608,7 @@
   .cp-left__inner { padding: 52px 28px; }
   .cp-right__inner { padding: 52px 28px 72px; }
   .cp-row { grid-template-columns: 1fr; }
+  .cp-seg { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 540px) {
