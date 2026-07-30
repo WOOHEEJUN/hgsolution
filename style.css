@@ -17,6 +17,8 @@
   --ff-sans:   'Inter', system-ui, sans-serif;
 
   --header-h: 78px;   /* .header = 18px padding * 2 + 41px logo box + 1px border */
+  --divnav-h: 55px;   /* .div-nav = 16px padding * 2 + 20px line + 2px link border + 1px border */
+  --filter-h: 71px;   /* .filter-wrap on products.html */
   --max-w: 1180px;
   --radius: 12px;
   --shadow: 0 4px 24px rgba(0,0,0,0.08);

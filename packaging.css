@@ -537,3 +537,15 @@
   .pkg-why { grid-template-columns: 1fr; row-gap: 40px; }
   .pkg-partners { grid-template-columns: 1fr; }
 }
+
+/* ── section anchor bar: navy accent ── */
+.pkg-page .div-nav {
+  background: var(--pkg-card);
+  border-bottom-color: var(--pkg-border);
+}
+.pkg-page .div-nav a { color: var(--pkg-muted); }
+.pkg-page .div-nav a:hover,
+.pkg-page .div-nav a.is-current {
+  color: var(--pkg-navy);
+  border-bottom-color: var(--pkg-navy);
+}

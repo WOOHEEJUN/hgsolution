@@ -69,13 +69,49 @@
   object-position: center top;
 }
 
-/* Filter bar */
+/* Division section anchors — shared by products.html & packaging.html */
+.div-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--clr-border);
+  position: sticky;
+  top: var(--header-h);
+  z-index: 60;
+}
+.div-nav__inner {
+  display: flex;
+  gap: 34px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.div-nav__inner::-webkit-scrollbar { display: none; }
+.div-nav a {
+  padding: 16px 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  line-height: 20px;
+  color: var(--clr-gray);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.div-nav a:hover,
+.div-nav a.is-current {
+  color: var(--clr-accent);
+  border-bottom-color: var(--clr-accent);
+}
+/* land section tops clear of the header + anchor bar */
+.div-anchor { scroll-margin-top: calc(var(--header-h) + var(--divnav-h)); }
+/* anchors after the catalogue must clear the sticky filter bar too */
+.filter-wrap ~ .div-anchor { scroll-margin-top: calc(var(--header-h) + var(--divnav-h) + var(--filter-h)); }
+
+/* Filter bar — stacks under the anchor bar while both are sticky */
 .filter-wrap {
   background: #fff;
   border-bottom: 1px solid #e5e0d8;
   padding: 0;
   position: sticky;
-  top: var(--header-h);
+  top: calc(var(--header-h) + var(--divnav-h));
   z-index: 50;
 }
 .filter-tabs {
@@ -595,6 +631,11 @@
 @media (max-width: 768px) {
   .prod-grid { grid-template-columns: 1fr 1fr; }
   .inq-strip__inner { flex-direction: column; text-align: center; }
+
+  .div-nav { position: static; }
+  .filter-wrap { top: var(--header-h); }
+  .div-anchor { scroll-margin-top: var(--header-h); }
+  .filter-wrap ~ .div-anchor { scroll-margin-top: calc(var(--header-h) + var(--filter-h)); }
 
   .contact-page {
     grid-template-columns: 1fr;

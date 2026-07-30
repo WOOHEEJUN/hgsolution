@@ -150,3 +150,47 @@ fadeEls.forEach(el => {
   el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
   observer.observe(el);
 });
+
+// ── DIVISION SECTION ANCHOR BAR ──────────────────
+// Highlights the section currently under the sticky bars.
+const divNav = document.querySelector('.div-nav');
+if (divNav) {
+  const links = [...divNav.querySelectorAll('a[href^="#"]')];
+  const targets = links
+    .map(a => ({ link: a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter(t => t.el);
+
+  if (targets.length) {
+    const setCurrent = (link) => {
+      links.forEach(a => a.classList.toggle('is-current', a === link));
+    };
+
+    const barsHeight = () => {
+      const css = getComputedStyle(document.documentElement);
+      const header = parseFloat(css.getPropertyValue('--header-h')) || 0;
+      // the anchor bar itself only occupies space while it is sticky
+      const stuck = getComputedStyle(divNav).position === 'sticky';
+      return header + (stuck ? divNav.offsetHeight : 0);
+    };
+
+    let pending = false;
+    const update = () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        const line = barsHeight() + 8;
+        let active = null;
+        for (const t of targets) {
+          if (t.el.getBoundingClientRect().top <= line) active = t.link;
+        }
+        // past the last section's end, keep the last one lit
+        setCurrent(active);
+        pending = false;
+      });
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+}
