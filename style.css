@@ -657,28 +657,53 @@ p:last-child { margin-bottom: 0; }
   padding: 48px 0;
 }
 .footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.3fr;
+  gap: 40px;
+  align-items: start;
+  padding-bottom: 36px;
 }
 .footer .logo { min-height: 0; }
 .footer .logo img { height: 30px; }
 .footer__brand p {
   font-size: 12px;
   color: rgba(255,255,255,0.45);
-  margin: 8px 0 0;
+  margin: 14px 0 0;
   line-height: 1.6;
 }
-.footer__links { display: flex; gap: 28px; }
+.footer__reg { font-size: 11px !important; color: rgba(255,255,255,0.3) !important; }
+
+.footer__col h4 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 16px;
+}
+.footer__links { display: flex; flex-direction: column; gap: 11px; }
 .footer__links a {
   font-size: 13px;
   color: rgba(255,255,255,0.55);
   transition: color 0.2s;
 }
 .footer__links a:hover { color: var(--clr-white); }
-.footer__copy p {
+
+.footer__contact p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  margin: 0 0 11px;
+  line-height: 1.6;
+}
+.footer__contact a { color: inherit; transition: color 0.2s; }
+.footer__contact a:hover { color: var(--clr-white); }
+.footer__addr { font-size: 12px !important; color: rgba(255,255,255,0.4) !important; }
+
+.footer__bottom {
+  border-top: 1px solid rgba(255,255,255,0.09);
+  padding-top: 24px;
+}
+.footer__bottom p {
   font-size: 12px;
   color: rgba(255,255,255,0.3);
   margin: 0;
@@ -709,8 +734,8 @@ p:last-child { margin-bottom: 0; }
   .contact__inner { grid-template-columns: 1fr; gap: 48px; }
   .form-row { grid-template-columns: 1fr; }
   .why__grid { grid-template-columns: 1fr; }
-  .footer__inner { flex-direction: column; text-align: center; }
-  .footer__links { flex-wrap: wrap; justify-content: center; }
+  .footer__inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer__brand { grid-column: 1 / -1; }
 }
 
 @media (max-width: 540px) {
@@ -719,6 +744,8 @@ p:last-child { margin-bottom: 0; }
   .hero__cta { flex-direction: column; }
   .btn { width: 100%; text-align: center; }
   .about__stats { grid-template-columns: 1fr; }
+  /* the email needs a full row at this width */
+  .footer__inner { grid-template-columns: 1fr; gap: 28px; }
 }
 
 /* ===== LANGUAGE TOGGLE ===== */
