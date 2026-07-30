@@ -169,36 +169,42 @@
    ============================================ */
 .pkg-show {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
 }
 .pkg-show__card {
   background: var(--pkg-card);
   border: 1px solid var(--pkg-border);
-  border-radius: 18px;
-  padding: 26px;
+  border-radius: 16px;
+  padding: 16px 16px 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.pkg-show__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pkg-navy);
+  box-shadow: 0 16px 32px rgba(15,44,94,0.10);
+}
+.pkg-show__client {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--pkg-teal);
+  margin: 16px 0 5px;
 }
 .pkg-sec--alt .pkg-show__card { background: var(--pkg-surface); }
 .pkg-show__card h3 {
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--pkg-navy);
-  margin-bottom: 18px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.pkg-show__card h3::before {
-  content: '';
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--pkg-teal);
+  margin: 0;
 }
 .pkg-show__img {
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   background: #fff;
 }
 .pkg-show__img img { width: 100%; height: 100%; object-fit: cover; }
@@ -506,6 +512,7 @@
   .pkg-partners { grid-template-columns: repeat(3, 1fr); }
   .pkg-flow { grid-template-columns: repeat(3, 1fr); }
 
+  .pkg-show { grid-template-columns: repeat(2, 1fr); }
   .pkg-split { grid-template-columns: 1fr; gap: 40px; }
   .pkg-split--rev .pkg-split__media { order: 0; }
 }
@@ -513,7 +520,7 @@
 @media (max-width: 768px) {
   .pkg-sec { padding: 64px 0; }
   .pkg-items { grid-template-columns: repeat(2, 1fr); }
-  .pkg-show { grid-template-columns: 1fr; }
+  .pkg-show { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .pkg-steps { grid-template-columns: repeat(2, 1fr); }
   .pkg-why { grid-template-columns: repeat(2, 1fr); }
   .pkg-why__card { border-right: 0; padding: 0 10px; }
