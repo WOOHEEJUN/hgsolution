@@ -141,7 +141,11 @@
         <p class="cp-form-sub t-ja">下記フォームにご記入いただければ、担当者よりご連絡いたします。</p>
 
         <form class="cp-form" id="contactForm" action="https://formspree.io/f/xaqryyeg" method="POST">
-          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+          <!-- honeypot: off-screen rather than display:none, since some bots skip hidden fields -->
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+            <label for="_gotcha">Leave this field empty</label>
+            <input type="text" name="_gotcha" id="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
           <div class="cp-row">
             <div class="cp-field">
               <label for="name"><span class="t-en">Full Name</span><span class="t-ko">이름</span><span class="t-ja">お名前</span> <span>*</span></label>
@@ -162,7 +166,7 @@
             <label><span class="t-en">Inquiry Type</span><span class="t-ko">문의 분야</span><span class="t-ja">お問い合わせ分野</span> <span>*</span></label>
             <div class="cp-seg" id="divSeg">
               <label class="cp-seg__opt">
-                <input type="radio" name="division" value="K-Beauty Export" checked />
+                <input type="radio" name="division" value="K-Beauty Export" required />
                 <span><span class="t-en">K-Beauty Export</span><span class="t-ko">K-뷰티 수출</span><span class="t-ja">韓国コスメ輸出</span></span>
               </label>
               <label class="cp-seg__opt">
